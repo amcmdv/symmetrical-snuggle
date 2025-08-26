@@ -1,0 +1,13 @@
+
+### Replace <OWNER>, <REPO> and <TOKEN>
+POST https://api.github.com/repos/<OWNER>/<REPO>/actions/workflows/chatgpt_dispatch.yml/dispatches
+Authorization: Bearer <TOKEN_WITH_WORKFLOW_SCOPE>
+Accept: application/vnd.github+json
+
+{
+  "ref": "main",
+  "inputs": {
+    "task": "test",
+    "notes": "triggered from ChatGPT"
+  }
+}
