@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func TestMainPrintsHello (t *testing.T) {
+func TestMainPrintsHello(t *testing.T) {
 	//capture stdout
 	old := os.Stdout
 	r, w, _ := os.Pipe()

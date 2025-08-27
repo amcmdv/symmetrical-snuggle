@@ -1,0 +1,49 @@
+
+name: ChatGPT Dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'Task to run (test|build|sbom)'
+        required: true
+        default: 'test'
+      notes:
+        description: 'Notes (optional)'
+        required: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab/go-sample
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: true
+      - name: Echo inputs
+        run: |
+          echo "Task: ${{ inputs.task }}"
+          echo "Notes: ${{ inputs.notes }}"
+      - name: Test
+        if: inputs.task == 'test'
+        run: go test -v ./...
+      - name: Build
+        if: inputs.task == 'build'
+        run: go build -o bin/app ./cmd
+      - name: SBOM
+        if: inputs.task == 'sbom'
+        run: |
+          go install github.com/CycloneDX/cyclonedx-gomod/cmd/cyclonedx-gomod@latest
+          ~/go/bin/cyclonedx-gomod mod -licenses -json -output ./sbom.json
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dispatch-artifacts
+          path: |
+            lab/go-sample/bin/*
+            lab/go-sample/sbom.json
+          if-no-files-found: ignore
