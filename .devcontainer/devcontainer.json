@@ -1,0 +1,17 @@
+{
+  "name": "GitHub Skill Lab (Go)",
+  "image": "mcr.microsoft.com/devcontainers/go:1-1.22-bullseye",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.Go",
+        "github.vscode-github-actions",
+        "github.vscode-pull-request-github",
+        "GitHub.vscode-codeql"
+      ]
+    }
+  }
+}

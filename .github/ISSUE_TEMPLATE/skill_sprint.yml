@@ -1,0 +1,22 @@
+
+name: Skill Sprint (Go)
+description: Practice a focused GitHub skill in Go
+title: "Sprint: <topic>"
+labels: ["sprint"]
+body:
+  - type: input
+    id: goal
+    attributes:
+      label: Goal
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      value: |
+        - [ ] Create branch `feat/<topic>`
+        - [ ] Update Go code or tests
+        - [ ] Open PR, request review
+        - [ ] Ensure CI passes
+        - [ ] Merge
+    validations:
+      required: true

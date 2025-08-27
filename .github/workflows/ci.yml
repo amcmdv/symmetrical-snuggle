@@ -1,0 +1,31 @@
+
+name: CI (Go)
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lab/go-sample
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: true
+      - name: Build
+        run: go build ./...
+      - name: Test
+        run: go test -v ./...
+      - name: Upload binary
+        run: |
+          go build -o bin/app ./cmd
+          echo "Built bin/app"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: go-binary
+          path: lab/go-sample/bin/app
