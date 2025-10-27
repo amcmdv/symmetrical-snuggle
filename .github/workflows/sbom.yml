@@ -25,7 +25,7 @@ jobs:
         run: |
           ~/go/bin/cyclonedx-gomod mod -licenses -json -output ./sbom.json
           ls -la ./sbom.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: sbom-cyclonedx
           path: lab/go-sample/sbom.json
