@@ -1,6 +1,6 @@
 # GitHub Skill Lab — Go Edition
 
-You chose **Go**. This repo is a hands-on lab to learn GitHub (web/iOS first), then safe CLI via **Codespaces**, and DevOps basics with CI/CD.
+This repo is a hands-on lab generated via ChatGPT to learn GitHub (web/iOS first), then safe CLI via **Codespaces**, and DevOps basics with CI/CD.
 
 ## What you’ll practice
 - Issues/PRs/labels with clean workflows
